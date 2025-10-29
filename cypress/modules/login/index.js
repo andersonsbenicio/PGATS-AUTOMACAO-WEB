@@ -1,0 +1,38 @@
+import { faker } from "@faker-js/faker";
+
+import { getRandomNumber, getRandonEmail } from "../../support/helpers";
+
+//Criando e exportando funções
+
+// export function preencherFormularioDePreCadastro() {
+//   const firstName = faker.person.firstName();
+//   const lastName = faker.person.lastName();
+
+//   cy.get('[data-qa="signup-name"]').type("QA Tester 33");
+//   cy.get('[data-qa="signup-email"]').type(getRandonEmail());
+
+//   cy.contains("button", "Signup").click();
+// }
+
+//Criando e exportando classes
+
+class Login {
+  preencherFormularioDePreCadastro() {
+    const firstName = faker.person.firstName();
+    const lastName = faker.person.lastName();
+
+    cy.get('[data-qa="signup-name"]').type("QA Tester 33");
+    cy.get('[data-qa="signup-email"]').type(getRandonEmail());
+
+    cy.contains("button", "Signup").click();
+  }
+
+  preencherFormularioDeLogin(user, pass) {
+    cy.get('[data-qa="login-email"]').type(user);
+    cy.get('[data-qa="login-password"]').type(pass);
+
+    cy.get('[data-qa="login-button"]').click();
+  }
+}
+
+export default new Login();
